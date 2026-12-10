@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLauncher — лаунчер Minecraft, скачать</title>
+<meta name="description" content="Скачать CLauncher, лаунчер Minecraft для Windows и Linux: установщик и портативные версии.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --ink:#14213d; --muted:#5b6679; --line:#d5dbe5;
+  --accent:#2f5bea; --accent-ink:#ffffff; --mark:#dfe7ff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151f; --surface:#171e2c; --ink:#e8ecf5; --muted:#99a3b8; --line:#2a3447;
+    --accent:#6f8cff; --accent-ink:#0b1020; --mark:#222f55; color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:400 17px/1.6 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+main{max-width:760px; margin:0 auto; padding:72px 24px 48px}
+h1{font-size:clamp(56px,13vw,112px); line-height:.95; font-weight:800; letter-spacing:-.04em; margin:0 0 20px}
+.lead{font-size:20px; color:var(--muted); max-width:34ch; margin:0 0 56px}
+h2{font-size:20px; margin:0 0 16px}
+.list{display:flex; flex-direction:column; gap:12px}
+.row{
+  display:grid; grid-template-columns:1fr auto; gap:8px 20px; align-items:center;
+  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+}
+.row.rec{border-color:var(--accent); box-shadow:0 0 0 3px var(--mark)}
+.name{font-weight:700; font-size:18px}
+.badge{font-size:13px; font-weight:500; background:var(--mark); color:var(--ink); padding:2px 10px; border-radius:99px; margin-left:8px; vertical-align:2px}
+.meta{grid-column:1; color:var(--muted); font-size:15px}
+.meta code{font:inherit; font-size:14px; word-break:break-all}
+.btn{
+  grid-column:2; grid-row:1 / span 2; text-decoration:none; font-weight:700;
+  background:var(--accent); color:var(--accent-ink); padding:12px 22px; border-radius:10px; white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+.note{margin:40px 0 0; color:var(--muted); font-size:15px}
+.note a{color:var(--ink)}
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+@media (max-width:560px){
+  main{padding-top:48px}
+  .row{grid-template-columns:1fr}
+  .btn{grid-column:1; grid-row:auto; text-align:center}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>CLauncher</h1>
+  <p class="lead">Лаунчер Minecraft для Windows и Linux. Выберите версию и скачайте.</p>
+
+  <h2>Скачать</h2>
+  <div class="list">
+    <div class="row" data-os="win">
+      <div class="name">Windows, установщик</div>
+      <div class="meta">64-бит · 28 МБ · <code>CLauncher-Setup-for-windows-x64.exe</code></div>
+      <a class="btn" href="https://www.dropbox.com/scl/fi/hoc29n20x45xdzwb1olvy/CLauncher-Setup-for-windows-x64.exe?rlkey=n46tzmhwcgpmz1w8rvdza26sj&amp;st=iunnffzi&amp;dl=1">Скачать</a>
+    </div>
+    <div class="row" data-os="win-portable">
+      <div class="name">Windows, портативная</div>
+      <div class="meta">ZIP-архив, установка не нужна · 40 МБ · <code>CLauncher-portable-for-windows.zip</code></div>
+      <a class="btn" href="https://www.dropbox.com/scl/fi/3tqbt2wj6igz8aoho6yez/CLauncher-portable-for-windows.zip?rlkey=hf982ae1dg4gqlfsnq8mhc8n2&amp;st=is5bua2b&amp;dl=1">Скачать</a>
+    </div>
+    <div class="row" data-os="linux">
+      <div class="name">Linux, портативная</div>
+      <div class="meta">ZIP-архив, установка не нужна · 76 МБ · <code>CLauncher-portable-for-linux.zip</code></div>
+      <a class="btn" href="https://www.dropbox.com/scl/fi/tcgorcqiovss2d94jra0f/CLauncher-portable-for-linux.zip?rlkey=61gyar5r9070f6tcl4iv77tnq&amp;st=yjmptihg&amp;dl=1">Скачать</a>
+    </div>
+  </div>
+
+  <footer>Портативная версия запускается из любой папки: распакуйте архив и запустите файл CLauncher.</footer>
+</main>
+
+<script>
+(function () {
+  // Подсветить версию под систему посетителя
+  var ua = navigator.userAgent, key = null;
+  if (/Windows/i.test(ua)) key = "win";
+  else if (/Linux/i.test(ua) && !/Android/i.test(ua)) key = "linux";
+  if (key) {
+    var row = document.querySelector('[data-os="' + key + '"]');
+    if (row) {
+      row.classList.add("rec");
+      var b = document.createElement("span");
+      b.className = "badge"; b.textContent = "для вашей системы";
+      row.querySelector(".name").appendChild(b);
+    }
+  }
+})();
+</script>
+</body>
+</html>
